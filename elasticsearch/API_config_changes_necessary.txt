@@ -1,0 +1,60 @@
+
+curl -X PUT "localhost:9200/_cluster/settings" -H 'Content-Type: application/json' -d'
+{
+  "persistent": {
+    "search.max_buckets": 65535
+  }
+}
+'
+
+curl -X PUT "localhost:9200/_cluster/settings" -H 'Content-Type: application/json' -d'
+{
+  "persistent": {
+    "cluster.max_shards_per_node": 10000
+  }
+}
+'
+
+curl -X GET "localhost:9200/_cluster/settings" -H 'Content-Type: application/json'
+
+
+
+
+
+# the following only applies to current indexes; future indexes won't take on this value (need to run it again):
+curl -X PUT "localhost:9200/_all/_settings" -H 'Content-Type: application/json' -d'
+{
+"index" : { "max_result_window" : 20000 }
+}
+'
+
+# I believe this does the above (all future indexes):
+curl -X PUT "localhost:9200/_template/global_settings" -H 'Content-Type: application/json' -d'
+{
+  "index_patterns": ["*"],
+  "settings": {
+    "index.max_result_window": 20000
+  }
+}
+'
+curl -X GET "localhost:9200/_template" -H 'Content-Type: application/json' 
+
+
+
+
+
+
+# for an individual index, set:
+curl -X PUT "localhost:9200/j1263/_settings" -H 'Content-Type: application/json' -d'
+{
+  "index.max_result_window": 50000
+}
+'
+
+curl -X PUT "localhost:9200/j1263/_settings" -H 'Content-Type: application/json' -d'
+{
+  "index.max_terms_count": 500000
+}
+'
+curl -X GET "localhost:9200/j1263/_settings" -H 'Content-Type: application/json'
+
