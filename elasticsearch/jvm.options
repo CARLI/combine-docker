@@ -40,6 +40,8 @@
 -XX:+UseConcMarkSweepGC
 -XX:CMSInitiatingOccupancyFraction=75
 -XX:+UseCMSInitiatingOccupancyOnly
+# CARLI added:
+-XX:-UseBASE64Intrinsics
 
 ## G1GC Configuration
 # NOTE: G1GC is only supported on JDK version 10 or later.
